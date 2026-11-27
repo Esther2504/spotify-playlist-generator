@@ -3,11 +3,9 @@ import styled from 'styled-components'
 
 export default function SpotifyTrack(item: any, i: number) {
 
-  console.log(item);
-
   return (
     <SpotifyItem>
-        <TrackNumber $fontSize="1.3rem">{i + 1}</TrackNumber>
+        <TrackNumber $fontSize="1.3rem">{item.i + 1}</TrackNumber>
       <AlbumCover src={item?.item?.album?.images[0]?.url} alt={item?.item?.album?.name}></AlbumCover>
       <SongInfo><TrackArtistName><a href={item?.item?.external_urls?.spotify}>{item?.item?.name}</a></TrackArtistName><p className="artists">
         <i>{item ? 

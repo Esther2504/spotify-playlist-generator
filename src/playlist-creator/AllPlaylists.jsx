@@ -9,7 +9,7 @@ export default function AllPlaylists({ accessToken, data, setError }) {
   const [playlistName, setPlaylistName] = useState()
   const [publicplaylist, setPublicplaylist] = useState()
   const [firstSlide, setFirstSlide] = useState(0)
-  const [lastSlide, setLastSlide] = useState(10)
+  const [lastSlide, setLastSlide] = useState(7)
   const [hidePrev, setHidePrev] = useState(true)
   const [hideNext, setHideNext] = useState(false)
   const [tracks, setTracks] = useState()
@@ -29,12 +29,12 @@ export default function AllPlaylists({ accessToken, data, setError }) {
 
   function setSlide(p) {
     if (p === 'next' && lastSlide < data.items.length) {
-      setFirstSlide(firstSlide + 10)
-      setLastSlide(lastSlide + 10)
+      setFirstSlide(firstSlide + 7)
+      setLastSlide(lastSlide + 7)
       setHidePrev(false)
     } else if (p === 'prev' && firstSlide != '0') {
-      setFirstSlide(firstSlide - 10)
-      setLastSlide(lastSlide - 10)
+      setFirstSlide(firstSlide - 7)
+      setLastSlide(lastSlide - 7)
     }
   }
 
