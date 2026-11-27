@@ -156,11 +156,10 @@ export default async function checkAccessToken(redirect) {
     return true;
   }
 
-  const accessToken = localStorage.getItem('accessToken');
-  const expirationTime = localStorage.getItem('expirationTime');
 
-  if (accessToken && expirationTime) {
-    if (Date.now() < new Date(expirationTime).getTime()) {
+
+  if (accessToken && accessTokenTime) {
+    if (Date.now() < new Date(accessTokenTime).getTime()) {
       console.log('valid token');
       return true;
     }
