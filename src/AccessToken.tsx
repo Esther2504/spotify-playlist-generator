@@ -140,31 +140,40 @@ export default async function checkAccessToken(redirect) {
     const savedAuthToken = localStorage.getItem('authToken')
     const refreshToken = localStorage.getItem('refreshToken');
 
-  if (accessToken && accessTokenTime) {
-    if (Date.now() < new Date(accessTokenTime).getTime()) {
+    
+  const urlParams = new URLSearchParams(window.location.search);
+  const code = urlParams.get('code');
+
+  if (code) {
+    await getToken(code, `https://spotifyplaylisttools.netlify.app${redirect}`);
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
+
+    return true;
+  }
+
+  const accessToken = localStorage.getItem('accessToken');
+  const expirationTime = localStorage.getItem('expirationTime');
+
+  if (accessToken && expirationTime) {
+    if (Date.now() < new Date(expirationTime).getTime()) {
       console.log('valid token');
       return true;
     }
   }
 
-  const refreshed = await getRefreshToken(redirect);
+  const refreshed = await getRefreshToken();
 
   if (refreshed) {
-    console.log('refreshed')
-    window.location.reload();
+    console.log('refreshed');
     return true;
   }
 
-  // const authUrl =
-  //   `https://accounts.spotify.com/authorize` +
-  //   `?client_id=${process.env.REACT_APP_CLIENT_ID}` +
-  //   `&response_type=code` +
-  //   `&redirect_uri=https://spotifyplaylisttools.netlify.app/${redirect}`+
-  //   `&scope=streaming user-read-email user-read-private user-library-read user-top-read user-library-modify playlist-read-private playlist-modify-public playlist-modify-private user-read-recently-played`;
-
-  // window.location.href = authUrl;
-
-  authFlow(redirect);
+  await authFlow(redirect);
 
   return false;
 }

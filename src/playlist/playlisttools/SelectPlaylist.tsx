@@ -14,7 +14,7 @@ export default function SelectPlaylist({ setPlaylistReady, setPlaylistItems, set
   const [errorMessage, setErrorMessage] = useState<string>()
   const [authError, setAuthError] = useState<boolean>(false)
   const [firstSlide, setFirstSlide] = useState(0)
-  const [lastSlide, setLastSlide] = useState(10)
+  const [lastSlide, setLastSlide] = useState(7)
   const [hidePrev, setHidePrev] = useState(true)
   const [hideNext, setHideNext] = useState(false)
   const [ownPlaylists, setOwnPlaylists] = useState([])
@@ -130,12 +130,12 @@ export default function SelectPlaylist({ setPlaylistReady, setPlaylistItems, set
 
   function setSlide(p) {
     if (p === 'next' && lastSlide < ownPlaylists.length) {
-      setFirstSlide(firstSlide + 10)
-      setLastSlide(lastSlide + 10)
+      setFirstSlide(firstSlide + 7)
+      setLastSlide(lastSlide + 7)
       setHidePrev(false)
     } else if (p === 'prev' && firstSlide != 0) {
-      setFirstSlide(firstSlide - 10)
-      setLastSlide(lastSlide - 10)
+      setFirstSlide(firstSlide - 7)
+      setLastSlide(lastSlide - 7)
     }
   }
 
@@ -202,7 +202,7 @@ export default function SelectPlaylist({ setPlaylistReady, setPlaylistItems, set
             <Button onClick={() => setSlide('next')} hideNext={hideNext}>Next</Button>
           </ButtonContainer>
           <PublicPlaylist id="enterurl">
-            <h3>Enter the link of a playlist</h3>
+            <h3>Enter a playlist link</h3>
             <Input placeholder='Enter URL' onInput={(e) => setPublicPlaylist(e.target.value)}></Input>
             <SubmitButton onClick={(e) => getPublicPlaylistID(publicPlaylist)}>Continue</SubmitButton>
             <p>{errorMessage}</p>

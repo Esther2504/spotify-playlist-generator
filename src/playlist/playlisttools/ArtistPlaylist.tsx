@@ -154,7 +154,7 @@ export default function ArtistPlaylist({ playlistID, playlistItems, playlistName
                 </ReadyContainer>
                 :
                 <>
-                    <h1>Which artist do you want to create a playlist of?</h1>
+                    <h1>Select an artist to add to your playlist</h1>
                     <ArtistsContainer>
                         {uniquePlaylistArtists.sort().map((artist) => artist ? <Artist onClick={() => artistSelectionHandler(artist)}>{artist}</Artist> : null)}
                     </ArtistsContainer>
