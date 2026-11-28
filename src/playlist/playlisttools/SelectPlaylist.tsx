@@ -168,7 +168,9 @@ export default function SelectPlaylist({ setPlaylistReady, setPlaylistItems, set
     <Container>
       {authError ?
             <LoaderContainer>
+              <Loader>
               <LoaderDots />
+              </Loader>
             </LoaderContainer>
         :
         <>

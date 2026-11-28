@@ -69,7 +69,7 @@ export default function Statistics() {
   return (
     <Container>
       {error ?
-        <ErrorMessage><p>Connect to Spotify to see your statistics</p>
+        <ErrorMessage><h1>Connect to Spotify to see your statistics</h1>
           <NavLink to={AUTH_URL} className="login-btn">Connect to Spotify</NavLink>
         </ErrorMessage>
         :
@@ -114,6 +114,7 @@ padding: 10px 20px;
 text-decoration: none;
 border-radius: 20px;
 width: fit-content;
+font-weight: bold;
 }
 
 h1 {

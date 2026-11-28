@@ -10,11 +10,11 @@ type Props = {
 }
 
 export default function ArtistPlaylist({ playlistID, playlistItems, playlistName }: Props) {
-    const [playlistArtists, setPlaylistArtists] = useState([])
-    const [uniquePlaylistArtists, setUniquePlaylistArtists] = useState([])
+    const [playlistArtists, setPlaylistArtists] = useState<string[]>([])
+    const [uniquePlaylistArtists, setUniquePlaylistArtists] = useState<string[]>([])
     const [selectedArtist, setSelectedArtist] = useState<string>()
-    const [uris, setUris] = useState([])
-    const [newPlaylistID, setNewPlaylistID] = useState()
+    const [uris, setUris] = useState<string[]>([])
+    const [newPlaylistID, setNewPlaylistID] = useState<string>()
     const [playlistReady, setPlaylistReady] = useState<boolean>(false)
     const [loading, setLoading] = useState<boolean>(false)
 
@@ -25,18 +25,15 @@ export default function ArtistPlaylist({ playlistID, playlistItems, playlistName
         const allArtists: Array<string> = []
 
         if (playlistID === "likedsongs") {
-            playlistItems.forEach(element => {
-                console.log(element)
-                element?.track?.artists?.forEach(artist => {
-                    console.log(artist.name)
+            playlistItems.forEach((element: any) => {
+                element?.track?.artists?.forEach((artist: any) => {
                     allArtists.push(artist.name)
                 })
             });
         } else {
 
-            playlistItems.forEach(element => {
-                console.log(element)
-                element?.item?.artists?.forEach(artist => {
+            playlistItems.forEach((element: any) => {
+                element?.item?.artists?.forEach((artist: any) => {
                     allArtists.push(artist.name)
                 })
             });
@@ -56,19 +53,16 @@ export default function ArtistPlaylist({ playlistID, playlistItems, playlistName
         const allUris: Array<string> = [];
 
         if (playlistID === "likedsongs") {
-            playlistItems.forEach(element => {
-                element?.track?.artists?.forEach(artistitem => {
+            playlistItems.forEach((element: any) => {
+                element?.track?.artists?.forEach((artistitem: any) => {
                     if (artistitem?.name === artist) {
                         allUris.push(element?.track?.uri)
                     }
                 })
             })
-
         } else {
-
-            playlistItems.forEach(element => {
-                element?.item?.artists?.forEach(artistitem => {
-                    console.log(artistitem)
+            playlistItems.forEach((element: any) => {
+                element?.item?.artists?.forEach((artistitem: any) => {
                     if (artistitem?.name === artist) {
                         allUris.push(element?.item?.uri)
                     }
