@@ -101,20 +101,6 @@ margin-top: 5px;
 }
 `
 
-
-const StartContainer = styled.div`
-display: flex;
-max-width: 1200px;
-margin: 0 auto;
-width: 100%;
-justify-content: space-between;
-align-items: center;
-
-@media screen and (max-width: 850px) {
-  flex-direction: column;
-  align-items: center;
-}
-`
 const SVG = styled.svg`
 width: 600px;
 

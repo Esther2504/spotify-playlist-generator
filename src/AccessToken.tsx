@@ -134,8 +134,6 @@ localStorage.setItem('expirationTime', expirationTime.toISOString());
 window.location.reload();
 }
 
-
-
 export default async function checkAccessToken(redirect) {
   const accessToken = localStorage.getItem('accessToken');
   const accessTokenTime = localStorage.getItem('expirationTime');
