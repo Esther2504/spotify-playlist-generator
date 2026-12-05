@@ -31,13 +31,14 @@ function App() {
     const authCode = params.code
 
     
-  useEffect(() => {
-  
-    if (authCode) {
-      localStorage.setItem('authToken', authCode)
-    }
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
 
-  }, [window.location])
+  if (code) {
+    localStorage.setItem('authCode', code);
+  }
+}, []);
 
 
   return (

@@ -35,9 +35,9 @@ export default function DeduplicatePlaylist({ playlistID, playlistItems, playlis
     }
 
     useEffect(() => {
-        let foundDups = []
-        let foundNameArtists = []
-        let foundIds = []
+        let foundDups: string[] = []
+        let foundNameArtists: string[] = []
+        let foundIds: string[] = []
         playlistItems.reduce((accumulator, track) => {
             if (track.track === null) {
                 return;
@@ -99,7 +99,6 @@ export default function DeduplicatePlaylist({ playlistID, playlistItems, playlis
                 <ReadyContainer>
                     <div>
                         <p>The selected duplicates have been deleted from your playlist!</p>
-                        {/* <NavLink to="/playlist/deduplicateplaylist"><Button>Remove duplicates fom another playlist</Button></NavLink> */}
                         <NavLink to="/playlist"><Button>Go back to the playlist tools</Button></NavLink>
                     </div>
                     <iframe data-testid="embed-iframe" src={`https://open.spotify.com/embed/playlist/${playlistID}`} width="100%" height="352" frameBorder="0" allowFullScreen={true} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -222,19 +221,6 @@ text-decoration: none;
 a:hover {
 text-decoration: underline;
 }
-`
-
-const TrackNumber = styled.p<{ $fontSize?: string; }>`
-font-size: ${props => props.$fontSize || "1.3rem"};
-text-align: center;
-font-weight: bold;
-    height: 100%;
-    vertical-align: middle;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #148255;
-    border-radius: 99%;
 `
 
 const Input = styled.input`
