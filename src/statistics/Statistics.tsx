@@ -24,18 +24,18 @@ export default function Statistics() {
   }, [periodFilter, typeFilter, window.location, accessToken])
 
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get('code');
+  // useEffect(() => {
+  //   const params = new URLSearchParams(window.location.search);
+    // const code = params.get('code');
 
-    if (code) {
-      localStorage.setItem('authToken', code);
-      getToken(code, 'https://spotifyplaylisttools.netlify.app/statistics');
-    } else {
-      checkAccessToken('statistics');
-    }
+    // if (code) {
+    //   localStorage.setItem('authToken', code);
+    //   // getToken(code, 'https://spotifyplaylisttools.netlify.app/statistics');
+    // } else {
+    //   checkAccessToken('statistics');
+    // }
 
-  }, [window.location]);
+  // }, [window.location]);
 
   function getTopTracks() {
     axios
