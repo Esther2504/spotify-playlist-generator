@@ -24,6 +24,10 @@ export default function Statistics() {
   }, [periodFilter, typeFilter, window.location, accessToken])
 
 
+  useEffect(() => {
+      checkAccessToken('statistics');
+  }, [])
+
   // useEffect(() => {
   //   const params = new URLSearchParams(window.location.search);
     // const code = params.get('code');
