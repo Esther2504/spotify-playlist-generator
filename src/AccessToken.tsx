@@ -140,6 +140,13 @@ export default async function checkAccessToken(redirect) {
     const savedAuthToken = localStorage.getItem('authToken')
     const refreshToken = localStorage.getItem('refreshToken');
 
+        const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+
+    if (code) {
+      getToken(code, redirect)
+    }
+
   if (accessToken && accessTokenTime) {
     if (Date.now() < new Date(accessTokenTime).getTime()) {
       console.log('valid token');
@@ -151,18 +158,9 @@ export default async function checkAccessToken(redirect) {
 
   if (refreshed) {
     console.log('refreshed')
-    window.location.reload();
+    // window.location.reload();
     return true;
   }
-
-  // const authUrl =
-  //   `https://accounts.spotify.com/authorize` +
-  //   `?client_id=${process.env.REACT_APP_CLIENT_ID}` +
-  //   `&response_type=code` +
-  //   `&redirect_uri=https://spotifyplaylisttools.netlify.app/${redirect}`+
-  //   `&scope=streaming user-read-email user-read-private user-library-read user-top-read user-library-modify playlist-read-private playlist-modify-public playlist-modify-private user-read-recently-played`;
-
-  // window.location.href = authUrl;
 
   authFlow(redirect);
 

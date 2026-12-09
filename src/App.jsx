@@ -22,13 +22,8 @@ function App() {
   useEffect(() => {
     if (error) {
       setShowError(true)
-      // setAccessToken()
     }
   }, [error])
-
-
-    const params = useParams()
-    const authCode = params.code
 
     
 useEffect(() => {
