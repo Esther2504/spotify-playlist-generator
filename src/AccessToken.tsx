@@ -131,7 +131,11 @@ export const getToken = async (code, redirect) => {
 
 localStorage.setItem('expirationTime', expirationTime.toISOString());
 
-window.location.reload();
+window.history.replaceState(
+  {},
+  document.title,
+  window.location.pathname
+);
 }
 
 export default async function checkAccessToken(redirect) {
@@ -145,6 +149,7 @@ export default async function checkAccessToken(redirect) {
 
     if (code) {
       getToken(code, redirect)
+      return true;
     }
 
   if (accessToken && accessTokenTime) {

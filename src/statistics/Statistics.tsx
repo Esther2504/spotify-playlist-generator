@@ -25,7 +25,7 @@ export default function Statistics() {
 
 
   useEffect(() => {
-      checkAccessToken('statistics');
+      // checkAccessToken('statistics');
   }, [])
 
   // useEffect(() => {
