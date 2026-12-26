@@ -6,7 +6,6 @@ import SpotifyTrack from './components/SpotifyTrack.tsx';
 import ArtistItem from './components/ArtistItem.tsx';
 import { AUTH_URL } from '../AuthURL.tsx';
 import checkAccessToken from '../AccessToken.tsx';
-import { getToken } from '../AccessToken.tsx';
 
 export default function Statistics() {
   const [typeFilter, setTypeFilter] = useState<string>("tracks")
@@ -27,19 +26,6 @@ export default function Statistics() {
   useEffect(() => {
       checkAccessToken('statistics');
   }, [])
-
-  // useEffect(() => {
-  //   const params = new URLSearchParams(window.location.search);
-    // const code = params.get('code');
-
-    // if (code) {
-    //   localStorage.setItem('authToken', code);
-    //   // getToken(code, 'https://spotifyplaylisttools.netlify.app/statistics');
-    // } else {
-    //   checkAccessToken('statistics');
-    // }
-
-  // }, [window.location]);
 
   function getTopTracks() {
     axios
@@ -136,71 +122,6 @@ gap:20px;
 p {
 font-size: 1.5rem;
 }
-`
-
-const SpotifyItem = styled.div`
-display: grid;
-grid-template-columns: 70px 70px 3fr 1fr 1fr;
-height: 70px;
-width: 100%;
-margin-bottom: 15px;
-align-items: center;
-justify-content: center;
-gap: 20px;
-`
-
-const TrackArtistName = styled.div`
-text-decoration: none;
-display: inline;
-
-&::first-child {
-font-weight: bold;
-}
-
-a {
-text-decoration: none;
-}
-a:hover {
-text-decoration: underline;
-}
-`
-
-const TrackNumber = styled.p`
-font-size: 1.3rem;
-text-align: center;
-font-weight: bold;
-background: #148255;
-    height: 100%;
-    vertical-align: middle;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-`
-
-const AlbumCover = styled.img`
-height: 70px;
-`
-
-const ArtistIcon = styled.div`
-width: 70px;
-height: 70px;
-background-size: cover;
-background-position: center;
-`
-
-const SongInfo = styled.div`
-display: flex;
-flex-direction: column;
-
-.artists {
-overflow: hidden;
-font-size: 0.8rem;
-margin-top: 2px;
-}
-`
-
-const TrackLength = styled.div`
-text-align: center;
 `
 
 const Label = styled.label`

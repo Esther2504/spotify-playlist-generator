@@ -3,12 +3,18 @@ import axios from 'axios'
 import styled from 'styled-components'
 import EmptyPlaylist from '../../images/EmptyPlaylist.PNG'
 import checkAccessToken from '../../AccessToken.tsx'
-import { NavLink } from 'react-router'
-import { AUTH_URL } from '../../AuthURL.tsx';
-// import { newAuthURL } from '../../AccessToken.tsx'
-import { authFlow } from '../../AccessToken.tsx'
 
-export default function SelectPlaylist({ setPlaylistReady, setPlaylistItems, setPlaylistName, setPlaylistID, playlistID, AUTH_URL_NEW, tool }) {
+type Props = {
+  setPlaylistReady: () => void,
+  setPlaylistItems: () => void,
+  setPlaylistName: () => void,
+  setPlaylistID: () => void,
+  playlistID: string,
+  AUTH_URL_NEW: string,
+  tool: string
+}
+
+export default function SelectPlaylist({ setPlaylistReady, setPlaylistItems, setPlaylistName, setPlaylistID, playlistID, AUTH_URL_NEW, tool }: Props) {
   const [data, setData] = useState()
   const [error, setError] = useState<boolean>(false)
   const [errorMessage, setErrorMessage] = useState<string>()
@@ -30,7 +36,7 @@ export default function SelectPlaylist({ setPlaylistReady, setPlaylistItems, set
   }, [playlistID])
 
   useEffect(() => {
-    checkAccessToken('playlist');
+    checkAccessToken(tool ? `playlist/${tool}` : 'playlist');
     if (ownPlaylists.length === 0) {
       getOwnPlaylists()
     }
@@ -167,11 +173,11 @@ export default function SelectPlaylist({ setPlaylistReady, setPlaylistItems, set
   return (
     <Container>
       {authError ?
-            <LoaderContainer>
-              <Loader>
-              <LoaderDots />
-              </Loader>
-            </LoaderContainer>
+        <LoaderContainer>
+          <Loader>
+            <LoaderDots />
+          </Loader>
+        </LoaderContainer>
         :
         <>
           {loading ?

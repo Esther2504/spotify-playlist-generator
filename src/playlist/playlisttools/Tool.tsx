@@ -17,7 +17,7 @@ type Props = {}
 export default function Tool({ }: Props) {
   const [playlistID, setPlaylistID] = useState<string>()
   const [playlistItems, setPlaylistItems] = useState([])
-  const [playlistName, setPlaylistName] = useState<string>()
+  const [playlistName, setPlaylistName] = useState<string>("")
   const [playlistReady, setPlaylistReady] = useState<boolean>(false)
   const [authError, setAuthError] = useState<boolean>(false)
   const params = useParams()
@@ -29,10 +29,7 @@ export default function Tool({ }: Props) {
   }, [playlistReady])
 
   let AUTH_URL_NEW = `https://accounts.spotify.com/authorize?client_id=${process.env.REACT_APP_CLIENT_ID}&response_type=code&grant_type=refresh_token&redirect_uri=https://spotifyplaylisttools.netlify.app?scope=streaming%20user-read-email%20user-read-private%20user-library-read%20user-top-read%20user-library-modify%20playlist-read-private%20playlist-modify-public%20playlist-modify-private%20user-read-recently-played`;
-  // let AUTH_URL_NEW = `https://accounts.spotify.com/authorize?client_id=${process.env.REACT_APP_CLIENT_ID}&response_type=code&grant_type=refresh_token&redirect_uri=https://spotifyplaylisttools.netlify.appplaylist/${tool}&scope=streaming%20user-read-email%20user-read-private%20user-library-read%20user-top-read%20user-library-modify%20playlist-read-private%20playlist-modify-public%20playlist-modify-private%20user-read-recently-played`;
-
-
-  
+    
   useEffect(() => {
 getAuthCode();
   }, [window.location])
@@ -69,8 +66,7 @@ function getAuthCode() {
         </>
         : tool === 'removeartist' && playlistReady && playlistID ?
         <RemoveArtist playlistID={playlistID} playlistItems={playlistItems} playlistName={playlistName ? playlistName : 'Playlist'} />
-        : tool === 'mergeplaylist' && playlistReady && playlistID ?
-        <MergePlaylist playlistID={playlistID} playlistItems={playlistItems} playlistName={playlistName ? playlistName : 'Playlist'} />
+       
         : <SelectPlaylist setPlaylistReady={setPlaylistReady} setPlaylistItems={setPlaylistItems} setPlaylistName={setPlaylistName} setPlaylistID={setPlaylistID} playlistID={playlistID} AUTH_URL_NEW={AUTH_URL} tool={tool} />}
       </>
       }
