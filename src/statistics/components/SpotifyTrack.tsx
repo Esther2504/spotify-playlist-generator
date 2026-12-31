@@ -24,12 +24,16 @@ export default function SpotifyTrack(item: any, i: number) {
 const SpotifyItem = styled.div`
 display: grid;
 grid-template-columns: 70px 70px 3fr 1fr 1fr;
-height: 70px;
+height: fit-content;
 width: 100%;
 margin-bottom: 15px;
-align-items: center;
+align-items: flex-start;
 justify-content: center;
 gap: 20px;
+
+@media screen and (max-width: 768px) {
+grid-template-columns: 1fr 1fr 2fr;
+}
 `
 
 const TrackArtistName = styled.div`
@@ -52,17 +56,26 @@ const TrackNumber = styled.p<{ $fontSize?: string; }>`
 font-size: ${props => props.$fontSize || "1.3rem"};
 text-align: center;
 font-weight: bold;
-    height: 100%;
+    height: 70px;
+    width: 70px;
     vertical-align: middle;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 2px solid #148255;
     border-radius: 99%;
+
+    @media screen and (max-width: 768px) {
+display: none;
+}
 `
 
 const AlbumCover = styled.img`
 height: 70px;
+
+    @media screen and (max-width: 768px) {
+display: none;
+}
 `
 
 const ArtistIcon = styled.div`

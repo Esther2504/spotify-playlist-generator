@@ -24,7 +24,7 @@ export default function Statistics() {
 
 
   useEffect(() => {
-      checkAccessToken('statistics');
+    checkAccessToken('statistics');
   }, [])
 
   function getTopTracks() {
@@ -126,9 +126,9 @@ font-size: 1.5rem;
 
 const Label = styled.label`
 border: 2px solid #148255;
-    padding: 8px 20px;
-    border-radius: 20px;
-    cursor: pointer;
+padding: 8px 20px;
+border-radius: 20px;
+cursor: pointer;
 
 &.fill {
 background: #148255;

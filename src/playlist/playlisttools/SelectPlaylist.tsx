@@ -193,7 +193,7 @@ export default function SelectPlaylist({ setPlaylistReady, setPlaylistItems, set
             <a href="#enterurl" target="_self">or enter a link</a>
           </div>
           <PlaylistContainer>
-            <Playlist onClick={() => getLikedSongs()}><Heart>&hearts;</Heart><p>Liked songs</p></Playlist>
+            <Playlist onClick={() => getLikedSongs()}><Image src="https://misc.scdn.co/liked-songs/liked-songs-300.png" alt="Liked songs" /><p>Liked songs</p></Playlist>
             {ownPlaylists?.slice(firstSlide, lastSlide).map((playlist) =>
               <Playlist id={playlist.id} onClick={() => setPlaylistID(playlist.id)}>
                 {playlist.images ?
@@ -320,9 +320,6 @@ const Image = styled.img`
 width: 100%;
 border-radius: 15px;
     border: 2px solid white;
-`
-const Heart = styled.div`
-width: 100%;
 `
 const H3 = styled.h3`
 margin: 0;

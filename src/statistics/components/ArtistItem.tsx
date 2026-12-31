@@ -15,7 +15,7 @@ export default function ArtistItem({item, i}) {
 
 const SpotifyItem = styled.div`
 display: grid;
-grid-template-columns: 70px 70px 3fr 1fr 1fr;
+grid-template-columns: 70px 70px 1fr;
 height: 70px;
 width: 100%;
 margin-bottom: 15px;
@@ -44,7 +44,8 @@ const TrackNumber = styled.p`
 font-size: 1.3rem;
 text-align: center;
 font-weight: bold;
-    height: 100%;
+    height: 70px;
+    width: 70px;
     vertical-align: middle;
     display: flex;
     align-items: center;
